@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>RR Farmhouse | Perfect Farmhouse Stay - Karachi</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FEFAF5;
+      color: #1E2A3A;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo-text, .nav-links a, .hero-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    :root {
+      --primary-orange: #F97316;
+      --deep-blue: #1E3A8A;
+      --vibrant-blue: #2563EB;
+      --light-blue-bg: #EFF6FF;
+      --orange-hover: #EA580C;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Fade-up animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+    }
+    .fade-up.appeared {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 0;
+      border-bottom: 3px solid var(--primary-orange);
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    /* New Logo Image */
+    .logo-img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: white;
+      padding: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .logo-img:hover {
+      transform: scale(1.02);
+    }
+    .logo-text {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+    }
+    .logo-text span {
+      font-weight: 500;
+      font-size: 0.8rem;
+      display: block;
+      color: var(--primary-orange);
+    }
+
+    /* Desktop nav */
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--deep-blue);
+      font-size: 1rem;
+      transition: 0.2s;
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary-orange);
+      border-bottom-color: var(--primary-orange);
+    }
+
+    /* Mobile Menu Button (Animated Hamburger to X) */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      position: relative;
+      z-index: 1001;
+    }
+    .hamburger-line {
+      display: block;
+      width: 28px;
+      height: 2.5px;
+      background-color: var(--deep-blue);
+      margin: 6px auto;
+      transition: transform 0.3s ease, opacity 0.2s ease;
+      border-radius: 4px;
+    }
+    .menu-toggle.active .hamburger-line:nth-child(1) {
+      transform: translateY(8.5px) rotate(45deg);
+    }
+    .menu-toggle.active .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active .hamburger-line:nth-child(3) {
+      transform: translateY(-8.5px) rotate(-45deg);
+    }
+
+    /* Right Side Sliding Menu */
+    @media (max-width: 880px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -320px;
+        width: 280px;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(16px);
+        box-shadow: -8px 0 32px rgba(0, 0, 0, 0.12);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+        transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        z-index: 1000;
+        padding: 80px 20px;
+        border-left: 4px solid var(--primary-orange);
+      }
+      .nav-links.show {
+        right: 0;
+      }
+      .nav-links a {
+        font-size: 1.3rem;
+        padding: 10px 0;
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://i.postimg.cc/Wz2ZT3jk/image.png') center center / cover no-repeat;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+    .hero-overlay {
+      width: 100%;
+      padding: 60px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content {
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      padding: 44px 48px;
+      border-radius: 40px;
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.2);
+      border-left: 8px solid var(--primary-orange);
+      border-right: 2px solid var(--vibrant-blue);
+    }
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      margin: 20px 0 28px;
+      color: #1e2a3e;
+    }
+    .btn-group {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-outline {
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: 0.25s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary-orange);
+      color: white;
+      box-shadow: 0 4px 12px rgba(249,115,22,0.3);
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: var(--orange-hover);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 2px solid var(--deep-blue);
+      color: var(--deep-blue);
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: var(--deep-blue);
+      color: white;
+    }
+
+    /* Counting Section - White Background, Attractive Icons */
+    .counting-section {
+      background: white;
+      padding: 70px 0;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .counter-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 40px;
+    }
+    .counter-item {
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+      padding: 30px 20px;
+      background: #FEFAF5;
+      border-radius: 32px;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.08);
+      border-bottom: 3px solid var(--primary-orange);
+    }
+    .counter-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px -12px rgba(249,115,22,0.2);
+      background: white;
+    }
+    .counter-icon {
+      font-size: 3rem;
+      margin-bottom: 18px;
+      color: var(--primary-orange);
+      transition: 0.2s;
+    }
+    .counter-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      color: var(--deep-blue);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .counter-label {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #4B5563;
+      letter-spacing: 0.5px;
+    }
+
+    section { padding: 80px 0; }
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 50px;
+      color: var(--deep-blue);
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 85px;
+      height: 4px;
+      background: var(--primary-orange);
+      margin: 14px auto 0;
+      border-radius: 4px;
+    }
+
+    /* Facilities Section */
+    .facilities-section {
+      background: url('https://i.postimg.cc/nr5PN6ff/image.png') center center / cover no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+    .facilities-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 1;
+    }
+    .facilities-section .container {
+      position: relative;
+      z-index: 2;
+    }
+    .facilities-section .section-title {
+      color: var(--primary-orange);
+    }
+    .facilities-section .section-title:after {
+      background: white;
+    }
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+    .facility-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      border: 1px solid #ffe0c4;
+    }
+    .facility-card:hover { transform: translateY(-6px); background: white; }
+    .facility-img { width: 100%; height: 220px; object-fit: cover; }
+    .facility-info { padding: 20px; text-align: center; }
+    .facility-info h3 { font-size: 1.5rem; color: var(--deep-blue); }
+
+    /* Amenities Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    .card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border-top: 5px solid var(--primary-orange);
+      border-bottom: 2px solid var(--vibrant-blue);
+    }
+    .card:hover { transform: translateY(-8px); }
+    .card-content { padding: 24px; text-align: center; }
+    .card-title { font-size: 1.6rem; font-weight: 700; color: var(--deep-blue); margin: 12px 0 8px; }
+
+    /* Reviews */
+    .reviews-section { background: #0A2647; }
+    .reviews-section .section-title { color: #FFB347; }
+    .swiper { width: 100%; padding: 20px 0 50px; }
+    .swiper-slide {
+      background: white;
+      border-radius: 32px;
+      padding: 32px;
+      border-top: 5px solid var(--primary-orange);
+    }
+    .review-text { font-style: italic; margin-bottom: 20px; color: #1f2937; }
+    .reviewer-info h4 { color: var(--deep-blue); font-weight: 700; }
+    .stars-custom { color: #FFB800; font-size: 1.3rem; margin-top: 8px; }
+    .swiper-pagination-bullet-active { background: var(--primary-orange) !important; }
+
+    /* Contact */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      background: linear-gradient(145deg, var(--light-blue-bg), #FFF3E8);
+      border-radius: 48px;
+      padding: 48px 40px;
+      border: 1px solid var(--primary-orange);
+    }
+    .contact-info { flex: 1; }
+    .contact-info h3 { font-size: 1.9rem; color: var(--deep-blue); margin-bottom: 20px; }
+    .contact-detail { display: flex; align-items: center; gap: 14px; margin: 20px 0; }
+    .contact-detail i { width: 36px; font-size: 1.6rem; color: var(--primary-orange); }
+    .map-container { flex: 1; border-radius: 32px; overflow: hidden; min-height: 320px; border: 2px solid var(--primary-orange); }
+    .map-container iframe { width: 100%; height: 100%; min-height: 320px; border: 0; }
+
+    /* Footer - Dark Navy Blue */
+    footer {
+      background: #0A1A2F;
+      color: #F1F5F9;
+      padding: 56px 0 28px;
+      border-top: 6px solid var(--primary-orange);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-col h4 {
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      color: var(--primary-orange);
+      font-family: 'Playfair Display', serif;
+    }
+    .footer-col p, .footer-col a {
+      color: #CBD5E1;
+      text-decoration: none;
+      line-height: 1.7;
+    }
+    .footer-col a:hover {
+      color: var(--primary-orange);
+    }
+    .contact-numbers {
+      margin-top: 10px;
+    }
+    .contact-numbers p {
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-numbers i {
+      width: 28px;
+      color: var(--primary-orange);
+    }
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .social-icons a {
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,240,0.1);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFB347;
+      font-size: 1.6rem;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      background: var(--primary-orange);
+      color: white;
+      transform: translateY(-3px);
+    }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #2D4A7C;
+      padding-top: 28px;
+      font-size: 0.85rem;
+    }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+      z-index: 1000;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.07); }
+
+    /* POPUP MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      z-index: 2000;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+      backdrop-filter: blur(5px);
+      padding: 40px 20px;
+    }
+    .modal-content {
+      background: white;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 48px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+      animation: fadeInUp 0.4s ease;
+      border-top: 8px solid var(--primary-orange);
+      position: relative;
+      margin: auto;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-close-icon {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 28px;
+      cursor: pointer;
+      color: #5a4a3a;
+      background: rgba(255,255,240,0.9);
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: 0.2s;
+      z-index: 10;
+      font-weight: bold;
+    }
+    .modal-close-icon:hover {
+      background: var(--primary-orange);
+      color: white;
+      transform: rotate(90deg);
+    }
+    .modal-header {
+      background: var(--deep-blue);
+      padding: 28px 28px 20px;
+      text-align: center;
+      color: white;
+    }
+    .modal-header img {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      background: white;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    .modal-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--primary-orange);
+    }
+    .modal-body {
+      padding: 28px 28px 32px;
+    }
+    .booking-card {
+      background: #FFF7ED;
+      border-radius: 28px;
+      padding: 18px;
+      margin-bottom: 20px;
+      border-left: 6px solid var(--primary-orange);
+    }
+    .booking-card h3 {
+      color: var(--deep-blue);
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary-orange);
+      margin: 8px 0;
+    }
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      color: #2d3e5f;
+    }
+    .detail-row i {
+      width: 28px;
+      color: var(--primary-orange);
+      font-size: 1.2rem;
+    }
+    .book-now-btn {
+      background: var(--primary-orange);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: bold;
+      color: white;
+      width: 100%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-top: 16px;
+      text-align: center;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .book-now-btn:hover { background: var(--orange-hover); transform: scale(1.01); }
+    @media (max-width: 600px) {
+      .hero-title { font-size: 1.8rem; }
+      .hero-content { padding: 28px 24px; }
+      .section-title { font-size: 2rem; }
+      .container { padding: 0 20px; }
+      .modal-content { width: 95%; }
+      .booking-card h3 { font-size: 1.3rem; }
+      .price { font-size: 1.6rem; }
+      .footer-grid { gap: 30px; }
+      .counter-number { font-size: 2.2rem; }
+      .counter-item { min-width: 140px; padding: 20px; }
+      .counter-icon { font-size: 2.2rem; }
+      .logo-img { width: 48px; height: 48px; }
+      .logo-text { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="logo-area">
+      <!-- NEW LOGO IMAGE -->
+      <img class="logo-img" src="https://i.postimg.cc/MZyRd5L0/image.png" alt="RR Farmhouse Logo">
+      <div class="logo-text">RR Farmhouse <span>exciting, thrilling & affordable</span></div>
+    </div>
+    <button class="menu-toggle" id="mobile-menu" aria-label="Menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#facilities" class="nav-link">Facilities</a></li>
+      <li><a href="#amenities" class="nav-link">Amenities</a></li>
+      <li><a href="#reviews" class="nav-link">Reviews</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-overlay">
+      <div class="hero-content fade-up">
+        <h1 class="hero-title">Everything You Need for a Perfect Farmhouse Stay</h1>
+        <p class="hero-desc">Experience thrilling adventures, cozy stays, and memorable farm-life without breaking the bank. Your affordable luxury farmstay awaits in Karachi!</p>
+        <div class="btn-group">
+          <a href="#contact" class="btn-primary">Book Your Thrill</a>
+          <button id="bookingDetailsBtn" class="btn-outline">Booking Details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Counting Effect Section - White Background with Attractive Icons -->
+  <section class="counting-section">
+    <div class="container">
+      <div class="counter-grid">
+        <div class="counter-item fade-up">
+          <div class="counter-icon"><i class="fas fa-user-friends"></i></div>
+          <div class="counter-number" data-target="1250">0</div>
+          <div class="counter-label">Happy Guests</div>
+        </div>
+        <div class="counter-item fade-up">
+          <div class="counter-icon"><i class="fas fa-champagne-glasses"></i></div>
+          <div class="counter-number" data-target="320">0</div>
+          <div class="counter-label">Events Hosted</div>
+        </div>
+        <div class="counter-item fade-up">
+          <div class="counter-icon"><i class="fas fa-star"></i></div>
+          <div class="counter-number" data-target="500">0</div>
+          <div class="counter-label">5-Star Reviews</div>
+        </div>
+        <div class="counter-item fade-up">
+          <div class="counter-icon"><i class="fas fa-leaf"></i></div>
+          <div class="counter-number" data-target="15">0</div>
+          <div class="counter-label">Acres of Paradise</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities Section -->
+  <section id="facilities" class="facilities-section">
+    <div class="container">
+      <h2 class="section-title fade-up">Our Facilities</h2>
+      <div class="facilities-grid">
+        <div class="facility-card fade-up"><img class="facility-img" src="https://i.postimg.cc/sXnWfz2H/image.png" alt="BBQ Area"><div class="facility-info"><h3>BBQ Area</h3><p>Private barbecue zone with sunset views.</p></div></div>
+        <div class="facility-card fade-up"><img class="facility-img" src="https://i.postimg.cc/hPtC04xx/image.png" alt="Outdoor Sitting"><div class="facility-info"><h3>Outdoor Sitting</h3><p>Comfortable lounges with farm views.</p></div></div>
+        <div class="facility-card fade-up"><img class="facility-img" src="https://i.postimg.cc/5tr1fkVn/image.png" alt="Security Guard"><div class="facility-info"><h3>24/7 Security Guard</h3><p>Trained personnel & CCTV.</p></div></div>
+        <div class="facility-card fade-up"><img class="facility-img" src="https://i.postimg.cc/Wz2ZT3jk/image.png" alt="Mosquito Free"><div class="facility-info"><h3>Mosquito Free Zones</h3><p>Advanced pest control.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities Section -->
+  <section id="amenities">
+    <div class="container">
+      <h2 class="section-title fade-up">Farmhouse Amenities</h2>
+      <div class="card-grid">
+        <div class="card fade-up"><div class="card-content"><i class="fas fa-swimmer" style="font-size: 2.5rem; color: var(--primary-orange);"></i><h3 class="card-title">Infinity Pool</h3><p>Crystal clear pool with farm views.</p></div></div>
+        <div class="card fade-up"><div class="card-content"><i class="fas fa-utensils" style="font-size: 2.5rem; color: var(--deep-blue);"></i><h3 class="card-title">Farm-to-Table Feast</h3><p>Organic produce, live BBQ.</p></div></div>
+        <div class="card fade-up"><div class="card-content"><i class="fas fa-tree" style="font-size: 2.5rem; color: var(--primary-orange);"></i><h3 class="card-title">Sunset Safari</h3><p>Guided tractor tour.</p></div></div>
+        <div class="card fade-up"><div class="card-content"><i class="fas fa-fire" style="font-size: 2.5rem; color: var(--deep-blue);"></i><h3 class="card-title">Bonfire Nights</h3><p>Live music, stargazing.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <h2 class="section-title fade-up">Guest Stories</h2>
+      <div class="swiper reviewSwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="review-text">"Absolutely incredible farmstay! The BBQ area made our trip so relaxing."</div><div class="reviewer-info"><h4>Ayesha Siddiqui</h4><div class="stars-custom"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+          <div class="swiper-slide"><div class="review-text">"Perfect weekend gateway from Karachi. Top-notch security and food!"</div><div class="reviewer-info"><h4>Usman Ghani</h4><div class="stars-custom"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+          <div class="swiper-slide"><div class="review-text">"Affordable luxury with great ambiance. Will visit again."</div><div class="reviewer-info"><h4>Fatima Zafar</h4><div class="stars-custom"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div></div></div>
+          <div class="swiper-slide"><div class="review-text">"Thrilling experience! Best farmhouse near Taiser Town."</div><div class="reviewer-info"><h4>Hamza Ali</h4><div class="stars-custom"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title fade-up">Connect With Us</h2>
+      <div class="contact-flex fade-up">
+        <div class="contact-info">
+          <h3>RR Farmhouse Estate</h3>
+          <p>Taiser Town, Karachi, Pakistan (Plus Code: 25H8+23)</p>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i> +92 315 1442777</div>
+          <div class="contact-detail"><i class="fas fa-envelope"></i> hello@rrfarmhouse.com</div>
+          <div class="contact-detail"><i class="fas fa-clock"></i> Always Open (24/7)</div>
+          <div class="btn-group" style="margin-top: 30px;">
+            <a href="tel:+923151442777" class="btn-primary">Call & Book</a>
+            <a href="#" id="directionBtn" class="btn-outline">Get Directions</a>
+          </div>
+        </div>
+        <div class="map-container">
+          <iframe src="https://maps.google.com/maps?q=25H8%2B23%20Taiser%20Town%2C%20Karachi%2C%20Pakistan&output=embed&z=15" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>RR Farmhouse</h4>
+        <p>Make your holidays exciting, thrilling & affordable. Where vibrant energy meets serenity.</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/p/RR-Farmhouse-100085381502145/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/923151442777" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <p><a href="#home">Home</a></p>
+        <p><a href="#facilities">Facilities</a></p>
+        <p><a href="#amenities">Amenities</a></p>
+        <p><a href="#reviews">Reviews</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <div class="contact-numbers">
+          <p><i class="fas fa-phone-alt"></i> +92 315 1442777</p>
+          <p><i class="fas fa-phone-alt"></i> 0334 2906064</p>
+          <p><i class="fas fa-phone-alt"></i> 0313 2026919</p>
+          <p><i class="fas fa-envelope"></i> reservations@rrfarmhouse.com</p>
+          <p><i class="fas fa-map-pin"></i> Taiser Town, Karachi</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Contact</h4>
+        <p><i class="fas fa-clock"></i> Always Open (24/7)</p>
+        <p><i class="fas fa-parking"></i> Free Parking</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2025 RR Farmhouse — Affordable thrills & farmstay memories. Always Open.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/923151442777" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Booking Modal Popup -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-close-icon" id="modalCloseIcon">&times;</div>
+    <div class="modal-header">
+      <img src="https://i.postimg.cc/MZyRd5L0/image.png" alt="RR Farmhouse Logo">
+      <h2>RR Farmhouse</h2>
+      <p style="color:#FFE0B5;">Booking & Pricing Plans</p>
+    </div>
+    <div class="modal-body">
+      <div class="booking-card"><h3>Morning Package</h3><div class="price">PKR 35,000</div><div class="detail-row"><i class="fas fa-calendar-week"></i> Every day of the week</div><div class="detail-row"><i class="fas fa-clock"></i> 10 hours (8am to 6pm)</div></div>
+      <div class="booking-card"><h3>Night Package</h3><div class="price">PKR 45,000</div><div class="detail-row"><i class="fas fa-calendar-week"></i> Every night of the week</div><div class="detail-row"><i class="fas fa-clock"></i> 10 hours (8pm to 6am)</div></div>
+      <div class="booking-card"><h3>20 Hours Grand</h3><div class="price">PKR 60,000</div><div class="detail-row"><i class="fas fa-clock"></i> 8pm to next day 4pm (20 hours)</div><div class="detail-row"><i class="fas fa-star"></i> Extended luxury experience</div></div>
+      <a href="https://wa.me/923151442777?text=Hello%20RR%20Farmhouse!%20I%20want%20to%20book%20a%20package.%20Please%20share%20availability%20for%20Morning%20/%20Night%20/%2020%20hours." target="_blank" class="book-now-btn">Book Now on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Swiper Reviews
+  new Swiper('.reviewSwiper', {
+    loop: true, autoplay: { delay: 3800 }, pagination: { el: '.swiper-pagination', clickable: true },
+    slidesPerView: 1, spaceBetween: 30, breakpoints: { 768: { slidesPerView: 2 } }
+  });
+
+  // Fade-up observer
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('appeared'); observer.unobserve(entry.target); } });
+  }, { threshold: 0.1 });
+  fadeElements.forEach(el => observer.observe(el));
+  document.querySelectorAll('.facility-card, .card, .contact-flex, .counter-item').forEach(el => { if(!el.classList.contains('fade-up')){ el.classList.add('fade-up'); observer.observe(el); } });
+
+  // Counter Animation Function
+  function startCounters() {
+    const counters = document.querySelectorAll('.counter-number');
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target'));
+      let current = 0;
+      const increment = target / 70;
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          counter.innerText = Math.ceil(current);
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCounter();
+    });
+  }
+  
+  const countingSection = document.querySelector('.counting-section');
+  let countersStarted = false;
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !countersStarted) {
+        countersStarted = true;
+        startCounters();
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  if (countingSection) counterObserver.observe(countingSection);
+
+  // Mobile Menu Logic
+  const mobileBtn = document.getElementById('mobile-menu');
+  const navMenu = document.getElementById('nav-links');
+  const navLinkItems = document.querySelectorAll('.nav-link');
+  function closeMenu() { navMenu.classList.remove('show'); mobileBtn.classList.remove('active'); }
+  function openMenu() { navMenu.classList.add('show'); mobileBtn.classList.add('active'); }
+  mobileBtn.addEventListener('click', (e) => { e.stopPropagation(); if (navMenu.classList.contains('show')) closeMenu(); else openMenu(); });
+  document.addEventListener('click', function(event) { if (navMenu.classList.contains('show') && !navMenu.contains(event.target) && !mobileBtn.contains(event.target)) closeMenu(); });
+  navLinkItems.forEach(link => {
+    link.addEventListener('click', function(e) { closeMenu(); navLinkItems.forEach(l => l.classList.remove('active')); this.classList.add('active'); const targetId = this.getAttribute('href').substring(1); const targetElem = document.getElementById(targetId); if(targetElem) { e.preventDefault(); targetElem.scrollIntoView({ behavior: 'smooth' }); history.pushState(null, null, `#${targetId}`); } });
+  });
+  window.addEventListener('scroll', () => { let current = ''; const scrollPos = window.scrollY + 130; document.querySelectorAll('section').forEach(section => { const top = section.offsetTop, height = section.clientHeight; if(scrollPos >= top && scrollPos < top+height) current = section.getAttribute('id'); }); navLinkItems.forEach(link => { link.classList.remove('active'); if(link.getAttribute('href').substring(1) === current) link.classList.add('active'); }); });
+
+  document.getElementById('directionBtn')?.addEventListener('click', (e) => { e.preventDefault(); window.open('https://maps.google.com/?q=25H8%2B23%20Taiser%20Town%20Karachi%20Pakistan', '_blank'); });
+
+  // Modal Logic
+  const modal = document.getElementById('bookingModal');
+  const bookingBtn = document.getElementById('bookingDetailsBtn');
+  const modalCloseIcon = document.getElementById('modalCloseIcon');
+  bookingBtn.addEventListener('click', () => { modal.style.display = 'flex'; document.body.style.overflow = 'hidden'; });
+  function closeModal() { modal.style.display = 'none'; document.body.style.overflow = ''; }
+  modalCloseIcon.addEventListener('click', closeModal);
+  window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+</script>
+</body>
+</html>
